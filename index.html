@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GreenBite Wellness - Home</title>
+  <meta name="description" content="GreenBite — simple daily wellness tips, recipes and mindful routines." />
+  
+  <link rel="stylesheet" href="styles.css">
+
+  
+  <link rel="manifest" href="manifest.json">
+
+  <meta name="theme-color" content="#0a6cff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0e12" media="(prefers-color-scheme: dark)">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+
+</head>
+<body>
+  <header class="site-header">
+  <div class="container navbar">
+    <!-- Logo -->
+    <a class="brand" href="index.html" aria-label="GreenBite home">
+      <div class="logo">
+        <img src="images/wellness%20logo.jpg" alt="GreenBite Logo">
+      </div>
+      <span class="brand-text">GreenBite Wellness</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav-list" id="navList">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+        <li><a href="calculator.html" class="nav-link">Calculator</a></li>
+        <li><a href="workout.html" class="nav-link">Workout</a></li>
+        <li><a href="mindfulness.html" class="nav-link">Mindfulness</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Three Dots button -->
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+        &#x22EE; 
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileNav" class="mobile-menu container" hidden>
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="workout.html">Workout</a>
+    <a href="mindfulness.html">Mindfulness</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+
+  <!-- SLIDESHOW -->
+  <section class="slideshow container" aria-label="Homepage slideshow">
+    <div class="slides-wrapper" id="slidesWrapper">
+      
+      <div class="slide active" data-index="0">
+        <img src="images/1.jpg" alt="Fresh produce bowl">
+        <div class="slide-caption">
+          <h2>Fresh & Natural</h2>
+          <p>Discover wholesome recipes and mindful living.</p>
+        </div>
+      </div>
+
+      
+      
+    </div>
+  </section>
+
+  <main class="container main-content">
+    
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">Elevate Your Wellness Journey</h1>
+        <p id="hero-sub">Indulge in nature's finest with our curated wellness collection.</p>
+
+        <div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Today's inspiration</div>
+          <div id="sloganHolder" aria-live="polite"></div>
+        </div>
+
+        <div class="cta-buttons" style="margin-top:18px">
+          <a href="recipes.html" class="btn-primary">Explore Recipes</a>
+          <a href="calculator.html" class="btn-outline">Calculate Your Needs</a>
+        </div>
+      </div>
+
+      
+      <aside style="width:320px;max-width:40%">
+        <div class="card">
+          <h3>Tip of the Day</h3>
+          <p id="tip-text">Start small but stay consistent. Even a 10-minute walk or quick stretch every morning can spark energy, improve mood, and build the foundation for bigger fitness goals.</p>
+          <small style="color:var(--muted);display:block;margin-top:8px">Tip updates automatically based on date.</small>
+        </div>
+      </aside>
+    </section>
+
+  <!-- products -->
+<section style="margin-top:22px">
+  <h2>Featured Products</h2>
+  <div class="product-cards">
+    <article class="product-card">
+      <img src="images/product1.png" alt="Product 1">
+      <h3>Fruit Salad</h3>
+      <p style="color:var(--muted)">
+        Fruit salad is a dish consisting of various kinds of fruit, sometimes served in a liquid, either their juices or a syrup.
+      </p>
+      <a href="recipes.html" class="btn-secondary" 
+         style="display:inline-block;margin-top:8px;padding:8px 12px;border-radius:8px;
+                border:1px solid rgba(0,0,0,0.06)">
+        View Product
+      </a>
+    </article>
+    
+  </div>
+</section>
+
+    <!-- cards section -->
+    <section class="small-cards" style="margin-top:20px">
+      <div class="card">
+        <h3>Quick Recipe</h3>
+        <p style="color:var(--muted)">A simple green smoothie to kickstart your morning.</p>
+      </div>
+      <div class="card">
+        <h3>Mini Workout</h3>
+        <p style="color:var(--muted)">5-minute stretch routine for desk workers.</p>
+      </div>
+      <div class="card">
+        <h3>Mindful Minute</h3>
+        <p style="color:var(--muted)">A breathing practice for calm focus.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+  <form id="subscribeForm">
+    <h3>Subscribe to our page</h3>
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+    <span id="thankyouMsg" style="display:none; color:white; margin-left:10px;">
+      Thank you for subscribing!
+    </span>
+  </form>
+</footer>
+
+<script>
+  document.getElementById("subscribeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("thankyouMsg").style.display = "inline";
+  });
+</script>
+
+
+  <script src="All.js"></script>
+</body>
+</html>

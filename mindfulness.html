@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <meta name="theme-color" content="#0a6cff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0e12" media="(prefers-color-scheme: dark)">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+
+  <title>GreenBite Wellness - Home</title>
+  <meta name="description" content="GreenBite — simple daily wellness tips, recipes and mindful routines.">
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mindfulness.css">
+
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <header class="site-header">
+  <div class="container navbar">
+    <!-- Logo -->
+    <a class="brand" href="index.html" aria-label="GreenBite home">
+      <div class="logo">
+        <img src="images/wellness%20logo.jpg" alt="GreenBite Logo">
+      </div>
+      <span class="brand-text">GreenBite Wellness</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav-list" id="navList">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+        <li><a href="calculator.html" class="nav-link">Calculator</a></li>
+        <li><a href="workout.html" class="nav-link">Workout</a></li>
+        <li><a href="mindfulness.html" class="nav-link">Mindfulness</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Three Dots button for mobile -->
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+        &#x22EE; 
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileNav" class="mobile-menu container" hidden>
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="workout.html">Workout</a>
+    <a href="mindfulness.html">Mindfulness</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+
+
+<main>
+  <div style="text-align:center">
+    <div id="circle" style="width:120px;height:120px;background:var(--green);border-radius:50%;margin:20px auto;transition:all 4s;"></div>
+    
+    <p id="sessionCount"></p>
+  </div>
+
+  <!-- Breathing -->
+  <section>
+    <h2>Breathing Exercise</h2>
+    
+    <p id="btext">Ready</p>
+    <button id="bstart">Start</button>
+    <button id="bstop" disabled>Stop</button>
+  </section>
+
+  <!-- Timer -->
+  <section>
+    <h2>Timer</h2>
+    <input id="minutes" type="number" value="5"> minutes
+    <button id="tstart">Start</button>
+    <button id="tstop" disabled>Stop</button>
+    <p id="time">00:00</p>
+  </section>
+
+<section>
+      <h2>sound player</h2>
+      <label for="sound-select">Choose a sound:</label>
+      <select id="sound-select">
+        <option value="Sounds/rain.mp3">Rain</option>
+        <option value="Sounds/wave.mp3">Waves</option>
+        <option value="Sounds/white.mp3">White Noise</option>
+      </select>
+
+
+    <div class="controls">
+      <button id="play-sound">Play</button>
+      <button id="stop-sound" disabled>Stop</button>
+    </div>
+</section>
+    
+
+    
+    <audio id="player" preload="auto"></audio>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const selectEl = document.getElementById('sound-select');
+      const playBtn  = document.getElementById('play-sound');
+      const stopBtn  = document.getElementById('stop-sound');
+      const player   = document.getElementById('player');
+
+      function enableStop(val) {
+        stopBtn.disabled = !val;
+      }
+
+      playBtn.addEventListener('click', async () => {
+        const src = selectEl.value;
+        if (!src) {
+          alert('Please choose a sound.');
+          return;
+        }
+
+        
+        player.src = src;
+        try {
+          await player.play();
+          enableStop(true);
+          console.log('Playing:', src);
+        } catch (err) {
+          console.error('Play failed:', err);
+          
+        }
+      });
+
+      stopBtn.addEventListener('click', () => {
+        player.pause();
+        player.currentTime = 0;
+        enableStop(false);
+        console.log('Stopped');
+      });
+
+      player.addEventListener('ended', () => {
+        enableStop(false);
+        console.log('Ended');
+      });
+
+      
+      });
+    
+  </script>
+
+  
+  <section>
+    <h2>Completed Sessions</h2>
+    <p>Total: <span id="count">0</span></p>
+    
+    <ul id="list"></ul>
+  </section>
+
+ 
+</main>
+
+<footer class="footer">
+  <form id="subscribeForm">
+    <h3>Subscribe to our page</h3>
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+    <span id="thankyouMsg" style="display:none; color:white; margin-left:10px;">
+      Thank you for subscribing!
+    </span>
+  </form>
+</footer>
+
+<script>
+  document.getElementById("subscribeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("thankyouMsg").style.display = "inline";
+  });
+</script>
+
+<script src="mindfulness.js"></script>
+<script src="All.js"></script>
+</body>
+</html>

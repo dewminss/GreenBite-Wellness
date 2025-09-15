@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenBite Wellness - Home</title>
+
+  <meta name="description" content="GreenBite — simple daily wellness tips, recipes and mindful routines.">
+  <meta name="theme-color" content="#0a6cff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0e12" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <!-- Logo-->
+    <a class="brand" href="index.html" aria-label="GreenBite home">
+      <div class="logo">
+        <img src="images/wellness%20logo.jpg" alt="GreenBite Logo">
+      </div>
+      <span class="brand-text">GreenBite Wellness</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav-list" id="navList">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+        <li><a href="calculator.html" class="nav-link">Calculator</a></li>
+        <li><a href="workout.html" class="nav-link">Workout</a></li>
+        <li><a href="mindfulness.html" class="nav-link">Mindfulness</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Three Dots button for mobile -->
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+        &#x22EE; 
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileNav" class="mobile-menu container" hidden>
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="workout.html">Workout</a>
+    <a href="mindfulness.html">Mindfulness</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+
+
+<section class="slideshow container" aria-label="Homepage slideshow">
+  <div class="slides-wrapper" id="slidesWrapper">
+   
+    <div class="slide active" data-index="0">
+      <img src="images/calculator.jpg" alt="calculator">
+      <div class="slide-caption">
+        <h2>Your Personalized Path to Wellness</h2>
+        <p>Track Calories, Balance Nutrition, Live Better</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <h1>Calculate Your Daily Calorie & Nutrition Needs</h1>
+  <form id="calcForm" class="card">
+    <input id="age" type="number" placeholder="Age" required>
+    <select id="gender" aria-label="Gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+    <input id="height" type="number" placeholder="Height (cm)" required>
+    <input id="weight" type="number" placeholder="Weight (kg)" required>
+    <select id="activity" aria-label="Activity level">
+      <option value="1.2">Sedentary</option>
+      <option value="1.375">Lightly Active</option>
+      <option value="1.55">Moderately Active</option>
+      <option value="1.725">Very Active</option>
+      <option value="1.9">Extra Active</option>
+    </select>
+    <button type="submit">Calculate</button>
+    <button type="reset">Reset</button>
+  </form>
+
+  <div id="results" class="card" aria-live="polite"></div>
+</main>
+
+<footer class="footer">
+  <form id="subscribeForm">
+    <h3>Subscribe to our page</h3>
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+    <span id="thankyouMsg" style="display:none; color:white; margin-left:10px;">
+      Thank you for subscribing!
+    </span>
+  </form>
+</footer>
+
+<script>
+  document.getElementById("subscribeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("thankyouMsg").style.display = "inline";
+  });
+</script>
+
+<script>
+document.getElementById("calcForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const age = +document.getElementById("age").value;
+  const gender = document.getElementById("gender").value;
+  const height = +document.getElementById("height").value;
+  const weight = +document.getElementById("weight").value;
+  const activity = +document.getElementById("activity").value;
+
+  const bmr = 10 * weight + 6.25 * height - 5 * age + (gender === "male" ? 5 : -161);
+  const tdee = Math.round(bmr * activity);
+
+  document.getElementById("results").innerHTML =
+    `BMR: ${Math.round(bmr)} kcal/day<br>` +
+    `TDEE (maintain): ${tdee} kcal/day<br>` +
+    `Lose weight: ~${tdee - 500} kcal/day<br>` +
+    `Gain weight: ~${tdee + 300} kcal/day`;
+});
+</script>
+
+<script src="All.js"></script>
+
+</body>
+</html>

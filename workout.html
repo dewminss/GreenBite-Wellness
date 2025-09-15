@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <meta name="description" content="GreenBite Website">
+  <meta name="theme-color" content="#0a6cff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0e12" media="(prefers-color-scheme: dark)">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+
+  <title>GreenBite Wellness - Home</title>
+  <meta name="description" content="GreenBite — simple daily wellness tips, recipes and mindful routines.">
+
+  <link rel="stylesheet" href="styles.css">
+  
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <!-- Logo  -->
+    <a class="brand" href="index.html" aria-label="GreenBite home">
+      <div class="logo">
+        <img src="images/wellness%20logo.jpg" alt="GreenBite Logo">
+      </div>
+      <span class="brand-text">GreenBite Wellness</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav-list" id="navList">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+        <li><a href="calculator.html" class="nav-link">Calculator</a></li>
+        <li><a href="workout.html" class="nav-link">Workout</a></li>
+        <li><a href="mindfulness.html" class="nav-link">Mindfulness</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Three Dots button for mobile -->
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+        &#x22EE; 
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileNav" class="mobile-menu container" hidden>
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="workout.html">Workout</a>
+    <a href="mindfulness.html">Mindfulness</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+
+n 
+
+  <section class="slideshow container" aria-label="Workout slideshow">
+    <div class="slides-wrapper" id="slidesWrapper">
+     
+      <div class="slide active" data-index="0">
+        <img src="https://c0.wallpaperflare.com/preview/91/336/27/man-about-to-lift-barbell.jpg" alt="workout">
+        <div class="slide-caption">
+          <h2>LIFE HAS NO REMOTE</h2>
+          <p>GET UP AND CHANGE IT YOURSELF.</p>
+        </div>
+      </div>
+
+      
+      
+      
+    </div>
+  </section>
+
+<main class="container">
+    <div class="controls">
+      <label>
+        Body part
+        <select id="bodyPart">
+          <option value="full">Full Body</option>
+          <option value="arms">Arms</option>
+          <option value="legs">Legs</option>
+          <option value="core">Core</option>
+        </select>
+      </label>
+
+      <label>
+        Equipment
+        <select id="equipment">
+          <option value="none">None</option>
+          <option value="dumbbells">Dumbbells</option>
+          <option value="resistance">Resistance Band</option>
+        </select>
+      </label>
+
+      <button id="generateBtn">Generate Workout</button>
+    </div>
+
+    <section id="plan" class="plan hidden">
+      <h2>Your Workout</h2>
+      <div id="list" class="exercise-list"> </div>
+
+      <div class="player">
+        <div id="current" class="current">—</div>
+        <div id="timer" class="timer">00:30</div>
+        <div class="controls-row">
+          <button id="startBtn">Start</button>
+          <button id="nextBtn">Next</button>
+          <button id="stopBtn">Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="small">Each exercise defaults to 30 seconds.</p>
+  </main>
+
+<footer class="footer">
+  <form id="subscribeForm">
+    <h3>Subscribe to our page</h3>
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+    <span id="thankyouMsg" style="display:none; color:white; margin-left:10px;">
+      Thank you for subscribing!
+    </span>
+  </form>
+</footer>
+
+<script>
+  document.getElementById("subscribeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("thankyouMsg").style.display = "inline";
+  });
+</script>
+
+<script src="workout.js"></script>
+</body>
+</html>

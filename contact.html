@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <meta name="description" content="GreenBite — simple daily wellness tips, recipes and mindful routines.">
+  <meta name="theme-color" content="#0a6cff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0e12" media="(prefers-color-scheme: dark)">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+
+  <title>GreenBite Wellness - Home</title>
+ 
+  <link rel="stylesheet" href="styles.css">
+
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    
+    #faqList{ display:grid; gap:12px; }
+    .card{ background:#fff; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); overflow:hidden; }
+    .faq-toggle{
+      display:block;
+      width:100%;
+      text-align:left;
+      padding:14px 18px;
+      border:0;
+      background:transparent;
+      font-weight:700;
+      cursor:pointer;
+      color:var(--dark);
+    }
+    .faq-toggle:focus{ outline:none; box-shadow:0 0 0 4px var(--focus); }
+    .faq-panel{ padding:12px 18px; border-top:1px solid rgba(0,0,0,0.04); background:#fafafa; color:var(--dark); }
+    .faq-panel[hidden]{ display:none; }
+
+    
+    .map-wrapper { width:100%; height:360px; border-radius:8px; overflow:hidden; }
+    .map-wrapper iframe { width:100%; height:100%; border:0; display:block; }
+  </style>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <!-- Logo -->
+    <a class="brand" href="index.html" aria-label="GreenBite home">
+      <div class="logo">
+        <img src="images/wellness%20logo.jpg" alt="GreenBite Logo">
+      </div>
+      <span class="brand-text">GreenBite Wellness</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav-list" id="navList">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+        <li><a href="calculator.html" class="nav-link">Calculator</a></li>
+        <li><a href="workout.html" class="nav-link">Workout</a></li>
+        <li><a href="mindfulness.html" class="nav-link">Mindfulness</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Three Dots button for mobile -->
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+        &#x22EE; 
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileNav" class="mobile-menu container" hidden>
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="workout.html">Workout</a>
+    <a href="mindfulness.html">Mindfulness</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+
+<main class="container" style="padding:20px;">
+
+  <!-- CONTACT -->
+  <section aria-labelledby="contact-title" style="max-width:920px;margin:0 auto 22px;">
+    <h1 id="contact-title">Contact & Feedback</h1>
+
+    <form id="contactForm" class="card" novalidate aria-describedby="formHelp" style="display:grid;gap:10px;">
+      <label for="cb_name">Name <span aria-hidden="true">*</span></label>
+      <input id="cb_name" name="name" type="text" required placeholder="Your full name">
+
+      <label for="cb_email">Email <span aria-hidden="true">*</span></label>
+      <input id="cb_email" name="email" type="email" required placeholder="you@example.com">
+
+      <label for="cb_message">Message <span aria-hidden="true">*</span></label>
+      <textarea id="cb_message" name="message" rows="6" required minlength="10" placeholder="Tell us what's on your mind"></textarea>
+
+      <div id="formHelp" style="color:var(--muted);font-size:0.95rem;">
+        All fields are required. Message must be at least 10 characters.
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button type="submit" id="contactSubmit">Send</button>
+        <div id="contactMsg" aria-live="polite" style="margin-left:8px;"></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- EMBEDDED MAP -->
+  <section aria-labelledby="map-title" style="max-width:920px;margin:0 auto 22px;">
+    <h2 id="map-title">GreenBite HQ</h2>
+    <p style="color:var(--muted);margin:6px 0">Our HQ — replace the coordinates or address in the iframe <code>src</code> with your actual location.</p>
+    <div class="map-wrapper">
+      <iframe
+        title="GreenBite HQ map"
+        style="border:0;"
+        src="https://www.google.com/maps?q=6.9271,79.8612&z=14&output=embed"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+<!-- SIMPLE FAQ -->
+<h2>Frequently Asked Questions</h2>
+
+<div class="card">
+  <button class="faq-btn">What is GreenBite's return policy?</button>
+  <div class="faq-answer" style="display:none;">
+    Returns accepted within 14 days for unopened products.
+  </div>
+</div>
+
+<div class="card">
+  <button class="faq-btn">How long does shipping take?</button>
+  <div class="faq-answer" style="display:none;">
+    Shipping usually takes 3–7 business days.
+  </div>
+</div>
+
+<div class="card">
+  <button class="faq-btn">Do you offer wholesale or bulk orders?</button>
+  <div class="faq-answer" style="display:none;">
+    Yes — contact us and mention "Wholesale".
+  </div>
+</div>
+
+<script>
+  // simple FAQ toggle
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const answer = btn.nextElementSibling;
+      answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+    });
+  });
+
+
+
+
+</script>
+
+
+  
+  <script>
+    
+    console.log('FAQ script starting');
+
+    // Get all buttons
+    const faqButtons = document.querySelectorAll('.faq-toggle');
+    if (!faqButtons.length) {
+      console.warn('No .faq-toggle buttons found');
+    }
+
+    
+    faqButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = document.getElementById(panelId);
+        const open = btn.getAttribute('aria-expanded') === 'true';
+
+        // Toggle the clicked panel
+        btn.setAttribute('aria-expanded', String(!open));
+        panel.hidden = open ? true : false;
+
+        console.log('Clicked', btn.id, 'now expanded=', btn.getAttribute('aria-expanded'));
+      });
+    });
+  </script>
+
+</main>
+
+<footer class="footer">
+  <form id="subscribeForm">
+    <h3>Subscribe to our page</h3>
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+    <span id="thankyouMsg" style="display:none; color:white; margin-left:10px;">
+      Thank you for subscribing!
+    </span>
+  </form>
+</footer>
+
+<script>
+  document.getElementById("subscribeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("thankyouMsg").style.display = "inline";
+  });
+</script>
+
+
+
+
+<script src="All.js"></script>
+</body>
+</html>

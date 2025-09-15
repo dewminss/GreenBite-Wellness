@@ -1,0 +1,6 @@
+
+body {font-family: Arial; text-align: center; background:#f0f0f0;}
+h1 {margin:20px;}
+section {background:white; margin:15px auto; padding:15px; width:300px; border-radius:8px;}
+#circle {width:100px;height:100px;margin:10px auto;border-radius:50%;background:lightgreen;transition:transform 1s;}
+button {margin:5px;padding:6px 10px;}
